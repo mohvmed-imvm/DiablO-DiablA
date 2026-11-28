@@ -19,10 +19,10 @@ export const CONFIG = {
     { type: 'image', src: asset('photos/1.jpg') , react: true},
     { type: 'text', text: 'الصورة دي بفتحها كل ما توحشني' },
     { type: 'voice', duration: '0:13', src: asset('voice1.mp3'), },
-    { type: 'text', text: 'ودي الأغنية اللي بتفكرني بيك' },
     { type: 'text', text: 'انهارده احلي يوم في حياتي عشان عيد ميلادك' },
     { type: 'text', text: 'عايزه اقولك اني بحبك اوي ونفسي تفضل معايا ع طول' },
     { type: 'image', src: asset('photos/2.jpg') },
+    { type: 'text', text: 'ودي الأغنية اللي بتفكرني بيك' },
     { type: 'voice', duration: '0:37', src: asset('voice2.mp3') },
     {
       type: 'final',
