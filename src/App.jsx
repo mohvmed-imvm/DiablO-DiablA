@@ -40,7 +40,7 @@ export default function App() {
           <Chat key={`chat-${round}`} audioRef={audioRef} onReplay={() => setRound((r) => r + 1)} />
         )}
       </AnimatePresence>
-      <audio ref={audioRef} src={CONFIG.music} loop preload="auto" />
+      <audio ref={audioRef} src={CONFIG.music} preload="auto" />
     </div>
   )
 }

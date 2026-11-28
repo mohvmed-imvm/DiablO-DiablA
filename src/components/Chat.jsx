@@ -35,35 +35,39 @@ function Typing() {
   )
 }
 
-function Voice({ m, audioRef }) {
+let currentAudio = null // بيوقف أي صوت تاني لما واحد يشتغل
+
+function Voice({ m }) {
   const [playing, setPlaying] = useState(false)
   const [p, setP] = useState(0)
   const bars = useMemo(() => Array.from({ length: 28 }, (_, i) => 28 + Math.abs(Math.sin(i * 1.7) * 55) + ((i * 37) % 17)), [])
+  const audio = useMemo(() => new Audio(m.src), [m.src])
+
+  const play = () => {
+    if (currentAudio && currentAudio !== audio) currentAudio.pause()
+    currentAudio = audio
+    audio.play().catch(() => {})
+  }
+  const toggle = () => (audio.paused ? play() : audio.pause())
 
   useEffect(() => {
-    const a = audioRef.current
-    if (!a) return
     const upd = () => {
-      setPlaying(!a.paused)
-      setP(a.duration ? a.currentTime / a.duration : 0)
+      setPlaying(!audio.paused)
+      setP(audio.duration ? audio.currentTime / audio.duration : 0)
     }
-    a.addEventListener('timeupdate', upd)
-    a.addEventListener('play', upd)
-    a.addEventListener('pause', upd)
-    upd()
+    audio.addEventListener('timeupdate', upd)
+    audio.addEventListener('play', upd)
+    audio.addEventListener('pause', upd)
+    audio.addEventListener('ended', upd)
+    if (m.autoplay) play()
     return () => {
-      a.removeEventListener('timeupdate', upd)
-      a.removeEventListener('play', upd)
-      a.removeEventListener('pause', upd)
+      audio.pause()
+      audio.removeEventListener('timeupdate', upd)
+      audio.removeEventListener('play', upd)
+      audio.removeEventListener('pause', upd)
+      audio.removeEventListener('ended', upd)
     }
-  }, [audioRef])
-
-  const toggle = () => {
-    const a = audioRef.current
-    if (!a) return
-    if (a.paused) a.play().catch(() => {})
-    else a.pause()
-  }
+  }, [audio]) // eslint-disable-line
 
   return (
     <div className="voice">
@@ -79,7 +83,6 @@ function Voice({ m, audioRef }) {
     </div>
   )
 }
-
 function Message({ m, audioRef, onZoom }) {
   if (m.type === 'final') {
     return (
@@ -110,7 +113,7 @@ function Message({ m, audioRef, onZoom }) {
             onError={(e) => e.currentTarget.classList.add('broken')}
           />
         )}
-        {m.type === 'voice' && <Voice m={m} audioRef={audioRef} />}
+        {m.type === 'voice' && <Voice m={m} />}
         <small className="t">{m.time}</small>
         <AnimatePresence>
           {m.reacted && (
@@ -177,7 +180,7 @@ export default function Chat({ audioRef, onReplay }) {
         if (cancelled) return
         setTyping(false)
         setMsgs((prev) => [...prev, { ...m, id: i, time: timeAt(i) }])
-        if (m.type === 'voice' && audioRef.current) audioRef.current.play().catch(() => {})
+
         if (m.react) {
           await wait(900)
           if (cancelled) return
