@@ -9,8 +9,8 @@ export const CONFIG = {
   music: asset('love.mp3'),
 
   // شاشة القفل
-  lock: { time: '12:00', date: 'Friday، 22 November', text: '9+ new messages' },
-  clock: { h: 9, m: 41 },                 // وقت أول رسالة في الشات
+  lock: { time: '12:00', date: 'Tuesday، 1 December', text: '9+ new messages' },
+  clock: { h: 12, m: 00 },                 // وقت أول رسالة في الشات
 
   // الرسائل بالترتيب. الأنواع: text / image / voice / final
   messages: [
