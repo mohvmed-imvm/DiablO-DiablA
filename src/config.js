@@ -4,7 +4,7 @@
 export const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 
 export const CONFIG = {
-  name: 'حبيبتي',                          // اسم المرسل اللي بيظهر فوق
+  name: 'حبيبي عمرو ❤️',                          // اسم المرسل اللي بيظهر فوق
   avatar: asset('photos/avatar.jpg'),     // صورته (لو مش موجودة بيظهر أول حرف)
   music: asset('love.mp3'),
 
