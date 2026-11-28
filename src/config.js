@@ -10,7 +10,7 @@ export const CONFIG = {
 
   // شاشة القفل
   lock: { time: '12:00', date: 'Tuesday، 1 December', text: '9+ new messages' },
-  clock: { h: 12, m: 00 },                 // وقت أول رسالة في الشات
+  clock: { h: 12, m: 0 },                 // وقت أول رسالة في الشات
 
   // الرسائل بالترتيب. الأنواع: text / image / voice / final
   messages: [
